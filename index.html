@@ -187,16 +187,23 @@ nav a:hover { color: var(--or-l); }
 
 /* ── HERO ── */
 #hero { position: relative; min-height: 100svh; display: flex; align-items: center; text-align: center; padding: 140px 0 72px; overflow: hidden; }
-.hero-vids { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr; gap: 0; background: var(--fond); }
+.hero-vids { position: absolute; inset: 0; z-index: 0; isolation: isolate; display: grid; grid-template-columns: 1fr; gap: 0; background: var(--fond); }
 .hero-vids video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hero-vids video:not(:first-child) { display: none; }
-@media (min-width: 900px) { .hero-vids { grid-template-columns: repeat(3, 1fr); gap: 4px; } .hero-vids video:not(:first-child) { display: block; } }
+@media (min-width: 900px) {
+  .hero-vids { display: block; overflow: hidden; }
+  .hero-vids video { position: absolute; top: 0; height: 100%; width: calc(33.34% + 180px); }
+  .hero-vids video:not(:first-child) { display: block; }
+  .hero-vids video:nth-child(1) { left: 0; width: calc(33.34% + 90px); -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); z-index: 1; }
+  .hero-vids video:nth-child(2) { left: calc(33.33% - 90px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%, #000 65%, transparent); mask-image: linear-gradient(90deg, transparent, #000 35%, #000 65%, transparent); z-index: 2; }
+  .hero-vids video:nth-child(3) { right: 0; width: calc(33.34% + 90px); -webkit-mask-image: linear-gradient(270deg, #000 70%, transparent); mask-image: linear-gradient(270deg, #000 70%, transparent); z-index: 1; }
+}
 #hero::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(11,10,9,.72) 0%, rgba(11,10,9,.55) 55%, rgba(11,10,9,.8) 100%), linear-gradient(0deg, rgba(11,10,9,.9) 0%, transparent 30%); }
-.hero-in { position: relative; z-index: 1; width: 100%; }
+.hero-in { position: relative; z-index: 1; width: 100%; max-width: 1320px; }
 .kicker { font-family: var(--font-b); font-size: .74rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--or); margin-bottom: 26px; }
-.accroche { font-family: var(--font-t); font-weight: 300; font-size: clamp(3rem, 7.5vw, 6rem); line-height: 1; letter-spacing: -.02em; color: var(--creme); margin-bottom: 28px; }
+.accroche { font-family: var(--font-t); font-weight: 300; font-size: clamp(3.2rem, 9.5vw, 8rem); line-height: 1; letter-spacing: -.02em; color: var(--creme); margin-bottom: 28px; }
 .accroche em { font-style: italic; font-weight: 400; color: var(--or-l); }
-.hero-sub { font-size: 1.02rem; color: var(--soft); max-width: 520px; margin: 0 auto 38px; }
+.hero-sub { font-size: clamp(1rem, 1.4vw, 1.2rem); color: var(--soft); max-width: 820px; margin: 0 auto 40px; }
 .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px; }
 .hero-avis { margin-top: 32px; font-size: .85rem; color: var(--soft); }
 
@@ -344,7 +351,7 @@ footer { border-top: 1px solid var(--ligne); padding: 48px 0 32px; color: var(--
   </div>
   <div class="wrap hero-in">
     <h1 class="kicker">Coiffeur, barbier et head spa à Douai</h1>
-    <p class="accroche">La coiffure<br><em>&amp; la barbe.</em></p>
+    <p class="accroche">La coiffure <em style="white-space: nowrap">&amp; la barbe.</em></p>
     <p class="hero-sub">MK Concept, par Karine Mouret, au 235 rue de Paris. Femmes, hommes, barbe et head spa en cabine, du lundi au samedi.</p>
     <div class="hero-ctas">
       <a class="btn" href="https://www.planity.com/mk-concept-59500-douai" target="_blank" rel="noopener">Prendre rendez-vous<span class="sr-only"> sur Planity (nouvel onglet)</span></a>
