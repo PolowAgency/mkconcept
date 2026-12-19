@@ -241,7 +241,7 @@ h2 em { font-style: italic; color: var(--or-l); }
 .reel { scroll-snap-align: start; }
 .reel video { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 14px; background: var(--fond); }
 .reel p { font-size: .8rem; color: var(--soft); margin-top: 12px; letter-spacing: .03em; }
-@media (min-width: 1100px) { .reels { grid-auto-flow: row; grid-template-columns: repeat(5, 1fr); overflow: visible; } }
+@media (min-width: 1100px) { .reels { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); overflow: visible; } }
 
 /* ── TARIFS ── */
 .tarifs { display: grid; gap: 56px 72px; }
@@ -401,11 +401,12 @@ footer { border-top: 1px solid var(--ligne); padding: 48px 0 32px; color: var(--
       <p>Filmé chez nous, sans mise en scène. La suite sur <a href="https://www.instagram.com/mkconceptdouai/" target="_blank" rel="noopener" style="color:var(--or-l)">@mkconceptdouai</a>.</p>
     </div>
     <div class="reels rv">
+      <div class="reel"><video data-src="assets/video/balayage-miel.mp4" poster="assets/video/balayage-miel.webp" muted loop playsinline preload="none" aria-label="Balayage miel terminé, cheveux ondulés"></video><p>Balayage miel</p></div>
+      <div class="reel"><video data-src="assets/video/balayage-argile.mp4" poster="assets/video/balayage-argile.webp" muted loop playsinline preload="none" aria-label="Balayage végétal à l'argile terminé"></video><p>Balayage à l'argile</p></div>
+      <div class="reel"><video data-src="assets/video/meches-glossy.mp4" poster="assets/video/meches-glossy.webp" muted loop playsinline preload="none" aria-label="Mèches et glossy blond terminés"></video><p>Mèches et glossy</p></div>
       <div class="reel"><video data-src="assets/video/coiffage-court.mp4" poster="assets/video/coiffage-court.webp" muted loop playsinline preload="none" aria-label="Coiffage d'une coupe courte femme"></video><p>Coiffage cheveux courts</p></div>
       <div class="reel"><video data-src="assets/video/barbe-tondeuse.mp4" poster="assets/video/barbe-tondeuse.webp" muted loop playsinline preload="none" aria-label="Taille de barbe à la tondeuse"></video><p>Taille de barbe</p></div>
-      <div class="reel"><video data-src="assets/video/serviette-chaude.mp4" poster="assets/video/serviette-chaude.webp" muted loop playsinline preload="none" aria-label="Serviette chaude au barbier"></video><p>Serviette chaude</p></div>
       <div class="reel"><video data-src="assets/video/soin-nutritif.mp4" poster="assets/video/soin-nutritif.webp" muted loop playsinline preload="none" aria-label="Soin nutritif avec massage au bac"></video><p>Soin nutritif avec massage</p></div>
-      <div class="reel"><video data-src="assets/video/rasage-finitions.mp4" poster="assets/video/rasage-finitions.webp" muted loop playsinline preload="none" aria-label="Finitions au rasoir"></video><p>Finitions au rasoir</p></div>
     </div>
   </div>
 </section>
