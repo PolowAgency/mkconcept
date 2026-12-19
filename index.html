@@ -33,7 +33,7 @@
     "name": "MK Concept",
     "description": "Salon de coiffure mixte et barbier à Douai : coupe, couleur, balayage, dégradé, taille de barbe, rasage à l'ancienne, head spa, coiffure de mariage.",
     "url": "https://www.mkconcept-douai.fr/",
-    "image": "https://www.mkconcept-douai.fr/assets/img/og.jpg",
+    "image": ["https://www.mkconcept-douai.fr/assets/img/salon-devanture.webp", "https://www.mkconcept-douai.fr/assets/img/salon-interieur.webp", "https://www.mkconcept-douai.fr/assets/img/salon-barbier.webp", "https://www.mkconcept-douai.fr/assets/img/og.jpg"],
     "logo": "https://www.mkconcept-douai.fr/assets/img/apple-touch-icon.png",
     "hasMap": "https://www.google.com/maps?q=MK+Concept,+235+rue+de+Paris,+59500+Douai",
     "telephone": "+33327080781",
@@ -219,6 +219,12 @@ h2 em { font-style: italic; color: var(--or-l); }
 .presta h3 { font-family: var(--font-t); font-weight: 400; font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
 .presta p { color: var(--soft); font-size: .95rem; }
 
+.lieu { display: grid; gap: 16px; margin-top: 72px; }
+@media (min-width: 760px) { .lieu { grid-template-columns: repeat(3, 1fr); } }
+.lieu figure { position: relative; overflow: hidden; border-radius: 14px; aspect-ratio: 4/3; }
+.lieu img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lieu figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 16px; background: linear-gradient(to top, rgba(11,10,9,.8), transparent); font-size: .8rem; letter-spacing: .04em; }
+
 /* ── RÉALISATIONS ── */
 .gal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 @media (min-width: 900px) { .gal { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
@@ -362,6 +368,11 @@ footer { border-top: 1px solid var(--ligne); padding: 48px 0 32px; color: var(--
       <li><span class="n">05</span><h3>Head spa</h3><p>En cabine : massage du cuir chevelu inspiré du shiatsu, soin et coiffage. Une heure pour souffler.</p></li>
       <li><span class="n">06</span><h3>Mariée</h3><p>Essai, chignon et maquillage, au salon ou à domicile.</p></li>
     </ul>
+    <div class="lieu rv">
+      <figure><img src="assets/img/salon-devanture.webp" srcset="assets/img/salon-devanture-720.webp 720w, assets/img/salon-devanture.webp 1400w" sizes="(min-width: 900px) 33vw, 100vw" width="1400" height="1050" alt="Devanture du salon MK Concept, La coiffure et la barbe par Karine Mouret, au 235 rue de Paris à Douai" loading="lazy" decoding="async"><figcaption>235 rue de Paris</figcaption></figure>
+      <figure><img src="assets/img/salon-interieur.webp" width="1024" height="576" alt="L'espace femmes du salon : fauteuils, miroirs et mur végétal" loading="lazy" decoding="async"><figcaption>L'espace femmes</figcaption></figure>
+      <figure><img src="assets/img/salon-barbier.webp" srcset="assets/img/salon-barbier-720.webp 720w, assets/img/salon-barbier.webp 1400w" sizes="(min-width: 900px) 33vw, 100vw" width="1400" height="1050" alt="Le coin barbier au fond du salon : mur de briques, bac à shampoing et salon d'attente" loading="lazy" decoding="async"><figcaption>Le coin barbier</figcaption></figure>
+    </div>
   </div>
 </section>
 
