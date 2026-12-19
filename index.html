@@ -36,7 +36,7 @@
     "image": ["https://www.mkconcept-douai.fr/assets/img/salon-devanture.webp", "https://www.mkconcept-douai.fr/assets/img/salon-bacs.webp", "https://www.mkconcept-douai.fr/assets/img/salon-barbier.webp", "https://www.mkconcept-douai.fr/assets/img/og.jpg"],
     "logo": "https://www.mkconcept-douai.fr/assets/img/apple-touch-icon.png",
     "hasMap": "https://www.google.com/maps?q=MK+Concept,+235+rue+de+Paris,+59500+Douai",
-    "telephone": "+33327080781",
+    "telephone": "+33628506098",
     "priceRange": "€€",
     "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "bestRating": "5", "reviewCount": "410" },
     "address": {
@@ -91,7 +91,7 @@
       "name": "Comment prendre rendez-vous ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "En ligne sur Planity, à toute heure, ou par téléphone au 03 27 08 07 81 pendant les horaires d'ouverture."
+        "text": "En ligne sur Planity, à toute heure, ou par téléphone au 06 28 50 60 98 pendant les horaires d'ouverture."
       }
     },
     {
@@ -233,13 +233,8 @@ h2 em { font-style: italic; color: var(--or-l); }
 .lieu figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 16px; background: linear-gradient(to top, rgba(11,10,9,.8), transparent); font-size: .8rem; letter-spacing: .04em; }
 
 /* ── RÉALISATIONS ── */
-.filtres { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: -24px 0 48px; }
-.filtres button { font: inherit; font-size: .8rem; letter-spacing: .06em; color: var(--soft); background: none; border: 1px solid var(--ligne); border-radius: 50px; padding: 11px 22px; cursor: pointer; transition: color .3s, border-color .3s, background .3s; }
-.filtres button:hover { color: var(--creme); border-color: rgba(198,161,91,.5); }
-.filtres button[aria-pressed="true"] { color: #0b0a09; background: var(--or); border-color: var(--or); }
-@media (max-width: 600px) { .filtres { gap: 8px; margin-top: -32px; } .filtres button { padding: 9px 15px; font-size: .76rem; letter-spacing: .03em; } }
 .tuiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.t { position: relative; overflow: hidden; border-radius: 14px; aspect-ratio: 4/5; background: var(--fond-2); width: calc(50% - 6px); }
+.t { position: relative; overflow: hidden; border-radius: 14px; aspect-ratio: 9/16; background: var(--fond-2); width: calc(50% - 6px); }
 @media (min-width: 900px) { .tuiles { gap: 16px; } .t { width: calc(25% - 12px); } }
 .t img, .t video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
 .t:hover img, .t:hover video { transform: scale(1.05); }
@@ -364,7 +359,7 @@ footer { border-top: 1px solid var(--ligne); padding: 48px 0 32px; color: var(--
     <p class="hero-sub">MK Concept, par Karine Mouret, au 235 rue de Paris. Femmes, hommes, barbe et head spa en cabine, du lundi au samedi.</p>
     <div class="hero-ctas">
       <a class="btn" href="https://www.planity.com/mk-concept-59500-douai" target="_blank" rel="noopener">Prendre rendez-vous<span class="sr-only"> sur Planity (nouvel onglet)</span></a>
-      <a class="btn-l" href="tel:+33327080781">03 27 08 07 81</a>
+      <a class="btn-l" href="tel:+33628506098">06 28 50 60 98</a>
     </div>
     <p class="hero-avis">4,9/5 sur 410 avis Planity</p>
   </div>
@@ -396,30 +391,12 @@ footer { border-top: 1px solid var(--ligne); padding: 48px 0 32px; color: var(--
   <div class="wrap">
     <div class="sh rv">
       <div><p class="label">Réalisations</p><h2>En <em>images.</em></h2></div>
-      <p>Filmé et photographié au salon, sans mise en scène. La suite sur <a href="https://www.instagram.com/mkconceptdouai/" target="_blank" rel="noopener" style="color:var(--or-l)">@mkconceptdouai</a>.</p>
-    </div>
-    <div class="filtres rv" role="group" aria-label="Filtrer les réalisations">
-      <button type="button" data-f="tout" aria-pressed="true">Tout</button>
-      <button type="button" data-f="femme" aria-pressed="false">Femme</button>
-      <button type="button" data-f="homme" aria-pressed="false">Homme &amp; barbier</button>
-      <button type="button" data-f="mariee" aria-pressed="false">Mariée</button>
-      <button type="button" data-f="soin" aria-pressed="false">Soin</button>
+      <p>Filmé au salon, sans mise en scène. La suite sur <a href="https://www.instagram.com/mkconceptdouai/" target="_blank" rel="noopener" style="color:var(--or-l)">@mkconceptdouai</a>.</p>
     </div>
     <div class="tuiles" id="tuiles">
-      <figure class="t" data-cat="femme"><video data-src="assets/video/balayage-miel.mp4" poster="assets/video/balayage-miel.webp" muted loop playsinline preload="none" aria-label="Balayage miel terminé, cheveux ondulés"></video><figcaption>Balayage miel</figcaption></figure>
-      <figure class="t" data-cat="homme"><video data-src="assets/video/salon-degrade.mp4" poster="assets/video/salon-degrade.webp" muted loop playsinline preload="none" aria-label="Dégradé à la tondeuse sur un client homme"></video><figcaption>Coupe homme dégradée</figcaption></figure>
-      <figure class="t" data-cat="mariee"><img src="assets/img/photo-chignon.webp" srcset="assets/img/photo-chignon-480.webp 480w, assets/img/photo-chignon.webp 840w" sizes="(min-width: 900px) 25vw, 50vw" width="840" height="1120" alt="Chignon bas orné d'une branche de perles, vu de dos" loading="lazy" decoding="async"><figcaption>Chignon perles</figcaption></figure>
-      <figure class="t" data-cat="femme"><img src="assets/img/real-carre-blond.webp" srcset="assets/img/real-carre-blond-480.webp 480w, assets/img/real-carre-blond.webp 900w" sizes="(min-width: 900px) 25vw, 50vw" width="900" height="1200" alt="Carré blond lisse, vu de trois quarts au fauteuil" loading="lazy" decoding="async"><figcaption>Carré blond</figcaption></figure>
-      <figure class="t" data-cat="homme"><video data-src="assets/video/barbe-tondeuse.mp4" poster="assets/video/barbe-tondeuse.webp" muted loop playsinline preload="none" aria-label="Taille de barbe à la tondeuse"></video><figcaption>Taille de barbe</figcaption></figure>
-      <figure class="t" data-cat="femme"><video data-src="assets/video/balayage-argile.mp4" poster="assets/video/balayage-argile.webp" muted loop playsinline preload="none" aria-label="Balayage végétal à l'argile terminé"></video><figcaption>Balayage à l'argile</figcaption></figure>
-      <figure class="t" data-cat="homme"><img src="assets/img/real-coupe-homme-barbe.webp" srcset="assets/img/real-coupe-homme-barbe-480.webp 480w, assets/img/real-coupe-homme-barbe.webp 900w" sizes="(min-width: 900px) 25vw, 50vw" width="900" height="1200" alt="Coupe homme courte et barbe taillée, vue de profil" loading="lazy" decoding="async"><figcaption>Coupe et barbe</figcaption></figure>
+      <figure class="t" data-cat="homme"><video data-src="assets/video/salon-degrade.mp4" poster="assets/video/salon-degrade.webp" muted loop playsinline preload="none" aria-label="Coupe homme dégradée à la tondeuse"></video><figcaption>Coupe homme</figcaption></figure>
+      <figure class="t" data-cat="femme"><video data-src="assets/video/coiffage-court.mp4" poster="assets/video/coiffage-court.webp" muted loop playsinline preload="none" aria-label="Coupe et coiffage d'une coupe courte femme"></video><figcaption>Coupe femme</figcaption></figure>
       <figure class="t" data-cat="soin"><video data-src="assets/video/soin-nutritif.mp4" poster="assets/video/soin-nutritif.webp" muted loop playsinline preload="none" aria-label="Soin nutritif avec massage au bac"></video><figcaption>Soin nutritif avec massage</figcaption></figure>
-      <figure class="t" data-cat="mariee"><img src="assets/img/photo-mariage.webp" srcset="assets/img/photo-mariage-480.webp 480w, assets/img/photo-mariage.webp 1144w" sizes="(min-width: 900px) 25vw, 50vw" width="1144" height="858" alt="Deux femmes en peignoir devant une robe de mariée, coiffées pour le mariage" loading="lazy" decoding="async"><figcaption>Coiffure de mariée</figcaption></figure>
-      <figure class="t" data-cat="femme"><video data-src="assets/video/meches-glossy.mp4" poster="assets/video/meches-glossy.webp" muted loop playsinline preload="none" aria-label="Mèches et glossy blond terminés"></video><figcaption>Mèches et glossy</figcaption></figure>
-      <figure class="t" data-cat="femme"><img src="assets/img/photo-platine.webp" srcset="assets/img/photo-platine-480.webp 480w, assets/img/photo-platine.webp 840w" sizes="(min-width: 900px) 25vw, 50vw" width="840" height="1050" alt="Coupe courte texturée, couleur platine, vue de profil" loading="lazy" decoding="async"><figcaption>Court platine</figcaption></figure>
-      <figure class="t" data-cat="homme"><img src="assets/img/photo-degrade-2.webp" srcset="assets/img/photo-degrade-2-480.webp 480w, assets/img/photo-degrade-2.webp 840w" sizes="(min-width: 900px) 25vw, 50vw" width="840" height="1050" alt="Dégradé net et dessus texturé, vu de profil" loading="lazy" decoding="async"><figcaption>Dégradé texturé</figcaption></figure>
-      <figure class="t" data-cat="femme"><video data-src="assets/video/coiffage-court.mp4" poster="assets/video/coiffage-court.webp" muted loop playsinline preload="none" aria-label="Coiffage d'une coupe courte femme"></video><figcaption>Coiffage cheveux courts</figcaption></figure>
-      <figure class="t" data-cat="femme"><img src="assets/img/real-carre-frange.webp" srcset="assets/img/real-carre-frange-480.webp 480w, assets/img/real-carre-frange.webp 900w" sizes="(min-width: 900px) 25vw, 50vw" width="900" height="1200" alt="Carré blond avec frange, vu de profil" loading="lazy" decoding="async"><figcaption>Carré frange</figcaption></figure>
     </div>
   </div>
 </section>
@@ -462,7 +439,7 @@ footer { border-top: 1px solid var(--ligne); padding: 48px 0 32px; color: var(--
         <div class="row"><span>Chignon de mariée</span><i></i><b>130 €</b></div>
       </div>
     </div>
-    <p class="t-src rv">Tarifs relevés sur Planity. Une question ? <a href="tel:+33327080781" style="color:var(--or-l)">03 27 08 07 81</a></p>
+    <p class="t-src rv">Tarifs relevés sur Planity. Une question ? <a href="tel:+33628506098" style="color:var(--or-l)">06 28 50 60 98</a></p>
   </div>
 </section>
 
@@ -481,7 +458,7 @@ footer { border-top: 1px solid var(--ligne); padding: 48px 0 32px; color: var(--
       <div><p class="label">Questions</p><h2>Avant de <em>venir.</em></h2></div>
     </div>
     <div class="faq rv">
-      <details><summary>Comment prendre rendez-vous ?</summary><p>En ligne sur <a href="https://www.planity.com/mk-concept-59500-douai" target="_blank" rel="noopener">Planity</a>, à toute heure, ou par téléphone au <a href="tel:+33327080781">03 27 08 07 81</a> pendant les horaires d'ouverture.</p></details>
+      <details><summary>Comment prendre rendez-vous ?</summary><p>En ligne sur <a href="https://www.planity.com/mk-concept-59500-douai" target="_blank" rel="noopener">Planity</a>, à toute heure, ou par téléphone au <a href="tel:+33628506098">06 28 50 60 98</a> pendant les horaires d'ouverture.</p></details>
       <details><summary>Le salon coiffe-t-il les hommes et les femmes ?</summary><p>Oui. MK Concept est un salon mixte : l'espace femmes est à l'entrée, le coin barbier au fond. On coiffe aussi les enfants.</p></details>
       <details><summary>Combien coûte une coupe homme à Douai chez MK Concept ?</summary><p>25 € pour shampoing, coupe et coiffage. 20 € pour les étudiants de 16 à 25 ans, et à partir de 12 € pour les enfants.</p></details>
       <details><summary>Qu'est-ce que le head spa ?</summary><p>Un soin en cabine : massage du cuir chevelu inspiré du shiatsu, soin et coiffage. Le head spa Kami dure 1 h (70 €), le Kami Kao 1 h 30 avec un soin visage (99 €).</p></details>
@@ -498,7 +475,7 @@ footer { border-top: 1px solid var(--ligne); padding: 48px 0 32px; color: var(--
     <div class="contact">
       <div class="rv">
         <div class="ci"><p class="label">Adresse</p><div class="ci-val"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=235+rue+de+Paris+59500+Douai" target="_blank" rel="noopener">235 rue de Paris, 59500 Douai</a></div></div>
-        <div class="ci"><p class="label">Téléphone</p><div class="ci-val"><a href="tel:+33327080781">03 27 08 07 81</a></div></div>
+        <div class="ci"><p class="label">Téléphone</p><div class="ci-val"><a href="tel:+33628506098">06 28 50 60 98</a></div></div>
         <div class="ci"><p class="label">Horaires</p>
           <div class="horaires" id="horaires">
             <span data-j="1">Lundi</span><span data-j="1">14h00 – 18h00</span>
@@ -543,7 +520,7 @@ footer { border-top: 1px solid var(--ligne); padding: 48px 0 32px; color: var(--
 
 <div class="mbar" id="mbar">
   <a class="btn" href="https://www.planity.com/mk-concept-59500-douai" target="_blank" rel="noopener">Réserver<span class="sr-only"> sur Planity (nouvel onglet)</span></a>
-  <a class="btn tel" href="tel:+33327080781" aria-label="Appeler le salon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+  <a class="btn tel" href="tel:+33628506098" aria-label="Appeler le salon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
 </div>
 
 <script>
@@ -567,20 +544,10 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('video[data-src]').forEach(v => { v.src = v.dataset.src; v.controls = true; });
 }
 
-// Réalisations : apparition en cascade et filtres
+// Réalisations : apparition en cascade
 const tuiles = [...document.querySelectorAll('#tuiles .t')];
 const cascade = () => { let n = 0; tuiles.forEach(t => { if (!t.hidden) t.style.setProperty('--i', n++ % 4); }); };
 cascade();
-document.querySelectorAll('.filtres button').forEach(b => b.addEventListener('click', () => {
-  const f = b.dataset.f;
-  document.querySelectorAll('.filtres button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  tuiles.forEach(t => t.classList.remove('in'));
-  setTimeout(() => {
-    tuiles.forEach(t => t.hidden = f !== 'tout' && t.dataset.cat !== f);
-    cascade();
-    requestAnimationFrame(() => requestAnimationFrame(() => tuiles.forEach(t => { if (!t.hidden) t.classList.add('in'); })));
-  }, calme ? 0 : 280);
-}));
 
 document.getElementById('map-btn').addEventListener('click', () => {
   document.getElementById('map').innerHTML = '<iframe src="https://www.google.com/maps?q=MK+Concept,+235+rue+de+Paris,+59500+Douai&amp;output=embed" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Plan d\'accès à MK Concept, 235 rue de Paris à Douai"></iframe>';

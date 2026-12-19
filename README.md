@@ -20,7 +20,7 @@ Même construction que le site du Carré d'Hair (refonte POLOW), en version épu
 
 ## Sources des informations (vérifiées le 20/11/2026)
 - Horaires, tarifs, prix du head spa, note (4,9 sur 410 avis) : page Planity du salon.
-- Téléphone `03 27 08 07 81` : PagesJaunes et annuaire des commerçants douaisiens.
+- Téléphone `06 28 50 60 98` : donné par Paul le 19/12/2026 (remplace le 03 27 08 07 81 de PagesJaunes).
 - Forme juridique (SARL), SIREN et SIRET : PagesJaunes.
 - Accord pour les photos de clientes : donné par le salon (20/11/2026).
 
