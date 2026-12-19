@@ -23,6 +23,7 @@
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/video/balayage-miel-hero.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/DMSans.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
   {
@@ -129,6 +130,8 @@
 }
 </script>
 <style>
+@font-face { font-family: 'Fraunces'; src: url('assets/fonts/Fraunces.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url('assets/fonts/Fraunces-Italic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
 @font-face { font-family: 'DM Sans'; src: url('assets/fonts/DMSans.woff2') format('woff2'); font-weight: 300 600; font-display: swap; }
 
 :root {
@@ -141,7 +144,7 @@
   --soft:   rgba(237,230,216,.66);
   --muted:  rgba(237,230,216,.58);
   --encre:  #120D05;
-  --font-t: 'DM Sans', Helvetica, Arial, sans-serif;
+  --font-t: 'Fraunces', Georgia, serif;
   --font-b: 'DM Sans', Helvetica, Arial, sans-serif;
   --ease: .35s cubic-bezier(.4,0,.2,1);
 }
@@ -161,7 +164,7 @@ ul { list-style: none; }
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   background: var(--or); color: var(--encre);
   font-size: .82rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-  padding: 16px 30px; border-radius: 4px; transition: var(--ease);
+  padding: 16px 30px; border-radius: 50px; transition: var(--ease);
 }
 .btn:hover { background: var(--or-l); }
 .btn-l {
@@ -183,37 +186,38 @@ nav a:hover { color: var(--or-l); }
 @media (min-width: 820px) { nav { display: flex; } }
 
 /* ── HERO ── */
-#hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding: 140px 0 72px; overflow: hidden; }
+#hero { position: relative; min-height: 100svh; display: flex; align-items: center; text-align: center; padding: 140px 0 72px; overflow: hidden; }
 .hero-vids { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr; gap: 0; background: var(--fond); }
 .hero-vids video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hero-vids video:not(:first-child) { display: none; }
 @media (min-width: 900px) { .hero-vids { grid-template-columns: repeat(3, 1fr); gap: 4px; } .hero-vids video:not(:first-child) { display: block; } }
-#hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,10,9,.95) 0%, rgba(11,10,9,.6) 45%, rgba(11,10,9,.3) 80%, rgba(11,10,9,.6) 100%); }
+#hero::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(11,10,9,.72) 0%, rgba(11,10,9,.55) 55%, rgba(11,10,9,.8) 100%), linear-gradient(0deg, rgba(11,10,9,.9) 0%, transparent 30%); }
 .hero-in { position: relative; z-index: 1; width: 100%; }
-#hero h1 { font-family: var(--font-b); font-weight: 600; font-size: clamp(2.6rem, 6.2vw, 5rem); line-height: 1.02; letter-spacing: -.03em; color: var(--creme); margin-bottom: 22px; }
-.hero-sig { color: var(--or-l); font-size: 1rem; margin-bottom: 8px; }
-.hero-sub { font-size: 1rem; color: var(--soft); max-width: 470px; margin-bottom: 36px; }
-.hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; }
+.kicker { font-family: var(--font-b); font-size: .74rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--or); margin-bottom: 26px; }
+.accroche { font-family: var(--font-t); font-weight: 300; font-size: clamp(3rem, 7.5vw, 6rem); line-height: 1; letter-spacing: -.02em; color: var(--creme); margin-bottom: 28px; }
+.accroche em { font-style: italic; font-weight: 400; color: var(--or-l); }
+.hero-sub { font-size: 1.02rem; color: var(--soft); max-width: 520px; margin: 0 auto 38px; }
+.hero-ctas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px; }
 .hero-avis { margin-top: 32px; font-size: .85rem; color: var(--soft); }
 
 
 /* ── SECTIONS ── */
 section.s { padding: 120px 0; }
 section.s.alt { background: var(--fond-2); }
-.sh { display: grid; gap: 18px; margin-bottom: 64px; }
-@media (min-width: 900px) { .sh { grid-template-columns: 1fr 1fr; align-items: end; } }
+.sh { display: grid; gap: 18px; margin-bottom: 64px; text-align: center; justify-items: center; }
+
 .label { font-size: .72rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--or); margin-bottom: 18px; }
-h2 { font-family: var(--font-t); font-weight: 600; font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.08; letter-spacing: -.025em; }
-h2 em { font-style: normal; color: inherit; }
-.sh p { color: var(--soft); max-width: 440px; }
+h2 { font-family: var(--font-t); font-weight: 300; font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.08; letter-spacing: -.025em; }
+h2 em { font-style: italic; color: var(--or-l); }
+.sh p { color: var(--soft); max-width: 520px; margin: 0 auto; }
 
 /* ── PRESTATIONS ── */
-.presta { border-top: 1px solid var(--ligne); }
+.presta { border-top: 1px solid var(--ligne); max-width: 760px; margin: 0 auto; text-align: center; }
 .presta li { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 28px 0; border-bottom: 1px solid var(--ligne); }
-@media (min-width: 760px) { .presta li { grid-template-columns: 1fr 1.4fr; gap: 24px; align-items: baseline; } }
+
 .presta .n { font-size: .75rem; color: var(--or); letter-spacing: .1em; }
 .presta h3 { font-family: var(--font-t); font-weight: 400; font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
-.presta p { color: var(--soft); font-size: .95rem; }
+.presta p { color: var(--soft); font-size: .95rem; max-width: 520px; margin: 0 auto; }
 
 .lieu { display: grid; gap: 16px; margin-top: 72px; }
 @media (min-width: 760px) { .lieu { grid-template-columns: repeat(3, 1fr); } }
@@ -236,20 +240,20 @@ h2 em { font-style: normal; color: inherit; }
 .reels::-webkit-scrollbar { display: none; }
 .reel { scroll-snap-align: start; }
 .reel video { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 14px; background: var(--fond); }
-.reel p { font-size: .8rem; color: var(--soft); margin-top: 12px; letter-spacing: .03em; }
+.reel p { font-size: .8rem; color: var(--soft); margin-top: 12px; letter-spacing: .03em; text-align: center; }
 @media (min-width: 1100px) { .reels { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); overflow: visible; } }
 
 /* ── TARIFS ── */
 .tarifs { display: grid; gap: 56px 72px; }
 @media (min-width: 860px) { .tarifs { grid-template-columns: 1fr 1fr; } }
-.tarifs h3 { font-family: var(--font-t); font-weight: 400; font-size: 1.5rem; margin-bottom: 8px; }
+.tarifs h3 { text-align: center; font-family: var(--font-t); font-weight: 400; font-size: 1.5rem; margin-bottom: 8px; }
 .tarifs h3 small { display: block; font-family: var(--font-b); font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--or); margin-bottom: 8px; }
 .row { display: flex; align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--ligne); font-size: .95rem; }
 .row span:first-child { color: var(--soft); }
 .row i { flex: 1; }
 .row b { font-weight: 500; color: var(--or-l); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .row b a { border-bottom: 1px solid currentColor; }
-.t-src { margin-top: 56px; font-size: .82rem; color: var(--muted); }
+.t-src { text-align: center; margin-top: 56px; font-size: .82rem; color: var(--muted); }
 
 /* ── RÉSERVER ── */
 #reserver { padding: 140px 0; text-align: center; position: relative; overflow: hidden; }
@@ -279,7 +283,7 @@ h2 em { font-style: normal; color: inherit; }
 .map iframe { width: 100%; height: 100%; min-height: 380px; display: block; border: 0; filter: grayscale(1) invert(.92) contrast(.85); }
 
 /* ── QUESTIONS ── */
-.faq { border-top: 1px solid var(--ligne); max-width: 860px; }
+.faq { border-top: 1px solid var(--ligne); max-width: 820px; margin: 0 auto; }
 .faq details { border-bottom: 1px solid var(--ligne); }
 .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; font-family: var(--font-t); font-weight: 400; font-size: clamp(1.1rem, 2vw, 1.35rem); }
 .faq summary::-webkit-details-marker { display: none; }
@@ -339,11 +343,11 @@ footer { border-top: 1px solid var(--ligne); padding: 48px 0 32px; color: var(--
     <video data-hsrc="assets/video/barbe-tondeuse.mp4" poster="assets/video/barbe-tondeuse-hero.webp" muted loop playsinline preload="none"></video>
   </div>
   <div class="wrap hero-in">
-    <h1>La coiffure<br>&amp; la barbe à Douai</h1>
-    <p class="hero-sig">MK Concept, par Karine Mouret · 235 rue de Paris</p>
-    <p class="hero-sub">Femmes, hommes, barbe et head spa en cabine. Du lundi au samedi.</p>
+    <h1 class="kicker">Coiffeur, barbier et head spa à Douai</h1>
+    <p class="accroche">La coiffure<br><em>&amp; la barbe.</em></p>
+    <p class="hero-sub">MK Concept, par Karine Mouret, au 235 rue de Paris. Femmes, hommes, barbe et head spa en cabine, du lundi au samedi.</p>
     <div class="hero-ctas">
-      <a class="btn" href="https://www.planity.com/mk-concept-59500-douai" target="_blank" rel="noopener">Réserver sur Planity<span class="sr-only"> (nouvel onglet)</span></a>
+      <a class="btn" href="https://www.planity.com/mk-concept-59500-douai" target="_blank" rel="noopener">Prendre rendez-vous<span class="sr-only"> sur Planity (nouvel onglet)</span></a>
       <a class="btn-l" href="tel:+33327080781">03 27 08 07 81</a>
     </div>
     <p class="hero-avis">4,9/5 sur 410 avis Planity</p>
