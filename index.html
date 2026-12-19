@@ -233,22 +233,21 @@ h2 em { font-style: italic; color: var(--or-l); }
 .lieu figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 16px; background: linear-gradient(to top, rgba(11,10,9,.8), transparent); font-size: .8rem; letter-spacing: .04em; }
 
 /* ── RÉALISATIONS ── */
-.gal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-@media (min-width: 900px) { .gal { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
-.gal figure { position: relative; overflow: hidden; border-radius: 14px; aspect-ratio: 3/4; background: var(--fond); }
-.gal figure.big { grid-column: span 2; aspect-ratio: auto; }
-.gal img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-.gal figure:hover img { transform: scale(1.04); }
-.gal figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 16px; background: linear-gradient(to top, rgba(11,10,9,.8), transparent); font-size: .8rem; letter-spacing: .04em; color: var(--creme); }
-@media (max-width: 899px) { .gal figure.big { aspect-ratio: 4/3; } }
-
-/* ── VIDÉOS ── */
-.reels { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; }
-.reels::-webkit-scrollbar { display: none; }
-.reel { scroll-snap-align: start; }
-.reel video { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 14px; background: var(--fond); }
-.reel p { font-size: .8rem; color: var(--soft); margin-top: 12px; letter-spacing: .03em; text-align: center; }
-@media (min-width: 1100px) { .reels { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); overflow: visible; } }
+.filtres { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: -24px 0 48px; }
+.filtres button { font: inherit; font-size: .8rem; letter-spacing: .06em; color: var(--soft); background: none; border: 1px solid var(--ligne); border-radius: 50px; padding: 11px 22px; cursor: pointer; transition: color .3s, border-color .3s, background .3s; }
+.filtres button:hover { color: var(--creme); border-color: rgba(198,161,91,.5); }
+.filtres button[aria-pressed="true"] { color: #0b0a09; background: var(--or); border-color: var(--or); }
+@media (max-width: 600px) { .filtres { gap: 8px; margin-top: -32px; } .filtres button { padding: 9px 15px; font-size: .76rem; letter-spacing: .03em; } }
+.tuiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.t { position: relative; overflow: hidden; border-radius: 14px; aspect-ratio: 4/5; background: var(--fond-2); width: calc(50% - 6px); }
+@media (min-width: 900px) { .tuiles { gap: 16px; } .t { width: calc(25% - 12px); } }
+.t img, .t video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+.t:hover img, .t:hover video { transform: scale(1.05); }
+.t figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 16px 16px; background: linear-gradient(to top, rgba(11,10,9,.85), transparent); font-size: .8rem; letter-spacing: .04em; color: var(--creme); text-align: center; transition: padding .5s ease; }
+.t:hover figcaption { padding-bottom: 22px; }
+.t[hidden] { display: none; }
+.js .t { opacity: 0; transform: translateY(30px) scale(.97); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 70ms); }
+.js .t.in { opacity: 1; transform: none; }
 
 /* ── TARIFS ── */
 .tarifs { display: grid; gap: 56px 72px; }
@@ -318,10 +317,20 @@ footer { border-top: 1px solid var(--ligne); padding: 48px 0 32px; color: var(--
 /* ── APPARITION ── */
 .js .rv { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
 .js .rv.in { opacity: 1; transform: none; }
+.js .rv .label::after { content: ''; display: block; width: 0; height: 1px; margin: 14px auto 0; background: var(--or); transition: width 1.2s .3s cubic-bezier(.2,.7,.2,1); }
+.js .rv.in .label::after { width: 42px; }
+@keyframes monte { from { opacity: .01; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.hero-in > * { animation: monte 1s cubic-bezier(.2,.7,.2,1) both; }
+.hero-in > :nth-child(2) { animation-delay: .12s; }
+.hero-in > :nth-child(3) { animation-delay: .28s; }
+.hero-in > :nth-child(4) { animation-delay: .4s; }
+.hero-in > :nth-child(5) { animation-delay: .52s; }
+.lieu img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.lieu figure:hover img { transform: scale(1.05); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .js .rv { opacity: 1; transform: none; }
+  .js .rv, .js .t { opacity: 1; transform: none; }
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -386,34 +395,31 @@ footer { border-top: 1px solid var(--ligne); padding: 48px 0 32px; color: var(--
 <section class="s" id="realisations">
   <div class="wrap">
     <div class="sh rv">
-      <div><p class="label">Réalisations</p><h2>Sorti du <em>fauteuil.</em></h2></div>
-      <p>De vraies clientes et de vrais clients, photographiés au salon.</p>
+      <div><p class="label">Réalisations</p><h2>En <em>images.</em></h2></div>
+      <p>Filmé et photographié au salon, sans mise en scène. La suite sur <a href="https://www.instagram.com/mkconceptdouai/" target="_blank" rel="noopener" style="color:var(--or-l)">@mkconceptdouai</a>.</p>
     </div>
-    <div class="gal rv">
-      <figure class="big"><img src="assets/img/photo-mariage.webp" srcset="assets/img/photo-mariage-480.webp 720w, assets/img/photo-mariage.webp 1144w" sizes="(min-width: 900px) 50vw, 100vw" width="1144" height="858" alt="Deux femmes en peignoir devant une robe de mariée, coiffées pour le mariage" loading="lazy" decoding="async"><figcaption>Coiffure de mariée</figcaption></figure>
-      <figure><img src="assets/img/photo-chignon.webp" srcset="assets/img/photo-chignon-480.webp 480w, assets/img/photo-chignon.webp 840w" sizes="(min-width: 900px) 25vw, 50vw" width="840" height="1120" alt="Chignon bas orné d'une branche de perles, vu de dos" loading="lazy" decoding="async"><figcaption>Chignon perles</figcaption></figure>
-      <figure><img src="assets/img/real-carre-blond.webp" srcset="assets/img/real-carre-blond-480.webp 480w, assets/img/real-carre-blond.webp 900w" sizes="(min-width: 900px) 25vw, 50vw" width="900" height="1200" alt="Carré blond lisse, vu de trois quarts au fauteuil" loading="lazy" decoding="async"><figcaption>Carré blond</figcaption></figure>
-      <figure><img src="assets/img/real-coupe-homme-barbe.webp" srcset="assets/img/real-coupe-homme-barbe-480.webp 480w, assets/img/real-coupe-homme-barbe.webp 900w" sizes="(min-width: 900px) 25vw, 50vw" width="900" height="1200" alt="Coupe homme courte et barbe taillée, vue de profil" loading="lazy" decoding="async"><figcaption>Coupe et barbe</figcaption></figure>
-      <figure><img src="assets/img/photo-platine.webp" srcset="assets/img/photo-platine-480.webp 480w, assets/img/photo-platine.webp 840w" sizes="(min-width: 900px) 25vw, 50vw" width="840" height="1050" alt="Coupe courte texturée, couleur platine, vue de profil" loading="lazy" decoding="async"><figcaption>Court platine</figcaption></figure>
-      <figure><img src="assets/img/real-carre-frange.webp" srcset="assets/img/real-carre-frange-480.webp 480w, assets/img/real-carre-frange.webp 900w" sizes="(min-width: 900px) 25vw, 50vw" width="900" height="1200" alt="Carré blond avec frange, vu de profil" loading="lazy" decoding="async"><figcaption>Carré frange</figcaption></figure>
-      <figure><img src="assets/img/photo-degrade-2.webp" srcset="assets/img/photo-degrade-2-480.webp 480w, assets/img/photo-degrade-2.webp 840w" sizes="(min-width: 900px) 25vw, 50vw" width="840" height="1050" alt="Dégradé net et dessus texturé, vu de profil" loading="lazy" decoding="async"><figcaption>Dégradé texturé</figcaption></figure>
+    <div class="filtres rv" role="group" aria-label="Filtrer les réalisations">
+      <button type="button" data-f="tout" aria-pressed="true">Tout</button>
+      <button type="button" data-f="femme" aria-pressed="false">Femme</button>
+      <button type="button" data-f="homme" aria-pressed="false">Homme &amp; barbier</button>
+      <button type="button" data-f="mariee" aria-pressed="false">Mariée</button>
+      <button type="button" data-f="soin" aria-pressed="false">Soin</button>
     </div>
-  </div>
-</section>
-
-<section class="s alt" id="videos">
-  <div class="wrap">
-    <div class="sh rv">
-      <div><p class="label">Au salon</p><h2>En <em>images.</em></h2></div>
-      <p>Filmé chez nous, sans mise en scène. La suite sur <a href="https://www.instagram.com/mkconceptdouai/" target="_blank" rel="noopener" style="color:var(--or-l)">@mkconceptdouai</a>.</p>
-    </div>
-    <div class="reels rv">
-      <div class="reel"><video data-src="assets/video/balayage-miel.mp4" poster="assets/video/balayage-miel.webp" muted loop playsinline preload="none" aria-label="Balayage miel terminé, cheveux ondulés"></video><p>Balayage miel</p></div>
-      <div class="reel"><video data-src="assets/video/balayage-argile.mp4" poster="assets/video/balayage-argile.webp" muted loop playsinline preload="none" aria-label="Balayage végétal à l'argile terminé"></video><p>Balayage à l'argile</p></div>
-      <div class="reel"><video data-src="assets/video/meches-glossy.mp4" poster="assets/video/meches-glossy.webp" muted loop playsinline preload="none" aria-label="Mèches et glossy blond terminés"></video><p>Mèches et glossy</p></div>
-      <div class="reel"><video data-src="assets/video/coiffage-court.mp4" poster="assets/video/coiffage-court.webp" muted loop playsinline preload="none" aria-label="Coiffage d'une coupe courte femme"></video><p>Coiffage cheveux courts</p></div>
-      <div class="reel"><video data-src="assets/video/barbe-tondeuse.mp4" poster="assets/video/barbe-tondeuse.webp" muted loop playsinline preload="none" aria-label="Taille de barbe à la tondeuse"></video><p>Taille de barbe</p></div>
-      <div class="reel"><video data-src="assets/video/soin-nutritif.mp4" poster="assets/video/soin-nutritif.webp" muted loop playsinline preload="none" aria-label="Soin nutritif avec massage au bac"></video><p>Soin nutritif avec massage</p></div>
+    <div class="tuiles" id="tuiles">
+      <figure class="t" data-cat="femme"><video data-src="assets/video/balayage-miel.mp4" poster="assets/video/balayage-miel.webp" muted loop playsinline preload="none" aria-label="Balayage miel terminé, cheveux ondulés"></video><figcaption>Balayage miel</figcaption></figure>
+      <figure class="t" data-cat="homme"><video data-src="assets/video/salon-degrade.mp4" poster="assets/video/salon-degrade.webp" muted loop playsinline preload="none" aria-label="Dégradé à la tondeuse sur un client homme"></video><figcaption>Coupe homme dégradée</figcaption></figure>
+      <figure class="t" data-cat="mariee"><img src="assets/img/photo-chignon.webp" srcset="assets/img/photo-chignon-480.webp 480w, assets/img/photo-chignon.webp 840w" sizes="(min-width: 900px) 25vw, 50vw" width="840" height="1120" alt="Chignon bas orné d'une branche de perles, vu de dos" loading="lazy" decoding="async"><figcaption>Chignon perles</figcaption></figure>
+      <figure class="t" data-cat="femme"><img src="assets/img/real-carre-blond.webp" srcset="assets/img/real-carre-blond-480.webp 480w, assets/img/real-carre-blond.webp 900w" sizes="(min-width: 900px) 25vw, 50vw" width="900" height="1200" alt="Carré blond lisse, vu de trois quarts au fauteuil" loading="lazy" decoding="async"><figcaption>Carré blond</figcaption></figure>
+      <figure class="t" data-cat="homme"><video data-src="assets/video/barbe-tondeuse.mp4" poster="assets/video/barbe-tondeuse.webp" muted loop playsinline preload="none" aria-label="Taille de barbe à la tondeuse"></video><figcaption>Taille de barbe</figcaption></figure>
+      <figure class="t" data-cat="femme"><video data-src="assets/video/balayage-argile.mp4" poster="assets/video/balayage-argile.webp" muted loop playsinline preload="none" aria-label="Balayage végétal à l'argile terminé"></video><figcaption>Balayage à l'argile</figcaption></figure>
+      <figure class="t" data-cat="homme"><img src="assets/img/real-coupe-homme-barbe.webp" srcset="assets/img/real-coupe-homme-barbe-480.webp 480w, assets/img/real-coupe-homme-barbe.webp 900w" sizes="(min-width: 900px) 25vw, 50vw" width="900" height="1200" alt="Coupe homme courte et barbe taillée, vue de profil" loading="lazy" decoding="async"><figcaption>Coupe et barbe</figcaption></figure>
+      <figure class="t" data-cat="soin"><video data-src="assets/video/soin-nutritif.mp4" poster="assets/video/soin-nutritif.webp" muted loop playsinline preload="none" aria-label="Soin nutritif avec massage au bac"></video><figcaption>Soin nutritif avec massage</figcaption></figure>
+      <figure class="t" data-cat="mariee"><img src="assets/img/photo-mariage.webp" srcset="assets/img/photo-mariage-480.webp 480w, assets/img/photo-mariage.webp 1144w" sizes="(min-width: 900px) 25vw, 50vw" width="1144" height="858" alt="Deux femmes en peignoir devant une robe de mariée, coiffées pour le mariage" loading="lazy" decoding="async"><figcaption>Coiffure de mariée</figcaption></figure>
+      <figure class="t" data-cat="femme"><video data-src="assets/video/meches-glossy.mp4" poster="assets/video/meches-glossy.webp" muted loop playsinline preload="none" aria-label="Mèches et glossy blond terminés"></video><figcaption>Mèches et glossy</figcaption></figure>
+      <figure class="t" data-cat="femme"><img src="assets/img/photo-platine.webp" srcset="assets/img/photo-platine-480.webp 480w, assets/img/photo-platine.webp 840w" sizes="(min-width: 900px) 25vw, 50vw" width="840" height="1050" alt="Coupe courte texturée, couleur platine, vue de profil" loading="lazy" decoding="async"><figcaption>Court platine</figcaption></figure>
+      <figure class="t" data-cat="homme"><img src="assets/img/photo-degrade-2.webp" srcset="assets/img/photo-degrade-2-480.webp 480w, assets/img/photo-degrade-2.webp 840w" sizes="(min-width: 900px) 25vw, 50vw" width="840" height="1050" alt="Dégradé net et dessus texturé, vu de profil" loading="lazy" decoding="async"><figcaption>Dégradé texturé</figcaption></figure>
+      <figure class="t" data-cat="femme"><video data-src="assets/video/coiffage-court.mp4" poster="assets/video/coiffage-court.webp" muted loop playsinline preload="none" aria-label="Coiffage d'une coupe courte femme"></video><figcaption>Coiffage cheveux courts</figcaption></figure>
+      <figure class="t" data-cat="femme"><img src="assets/img/real-carre-frange.webp" srcset="assets/img/real-carre-frange-480.webp 480w, assets/img/real-carre-frange.webp 900w" sizes="(min-width: 900px) 25vw, 50vw" width="900" height="1200" alt="Carré blond avec frange, vu de profil" loading="lazy" decoding="async"><figcaption>Carré frange</figcaption></figure>
     </div>
   </div>
 </section>
@@ -548,7 +554,7 @@ addEventListener('scroll', onScroll, { passive: true }); onScroll();
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if ('IntersectionObserver' in window) {
   const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } }), { threshold: .12 });
-  document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+  document.querySelectorAll('.rv, .t').forEach(el => obs.observe(el));
   // Vidéos : chargées et lancées seulement quand elles sont à l'écran
   const vobs = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
@@ -557,9 +563,24 @@ if ('IntersectionObserver' in window) {
   }), { threshold: .35 });
   document.querySelectorAll('video[data-src]:not([data-hero])').forEach(v => vobs.observe(v));
 } else {
-  document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+  document.querySelectorAll('.rv, .t').forEach(el => el.classList.add('in'));
   document.querySelectorAll('video[data-src]').forEach(v => { v.src = v.dataset.src; v.controls = true; });
 }
+
+// Réalisations : apparition en cascade et filtres
+const tuiles = [...document.querySelectorAll('#tuiles .t')];
+const cascade = () => { let n = 0; tuiles.forEach(t => { if (!t.hidden) t.style.setProperty('--i', n++ % 4); }); };
+cascade();
+document.querySelectorAll('.filtres button').forEach(b => b.addEventListener('click', () => {
+  const f = b.dataset.f;
+  document.querySelectorAll('.filtres button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  tuiles.forEach(t => t.classList.remove('in'));
+  setTimeout(() => {
+    tuiles.forEach(t => t.hidden = f !== 'tout' && t.dataset.cat !== f);
+    cascade();
+    requestAnimationFrame(() => requestAnimationFrame(() => tuiles.forEach(t => { if (!t.hidden) t.classList.add('in'); })));
+  }, calme ? 0 : 280);
+}));
 
 document.getElementById('map-btn').addEventListener('click', () => {
   document.getElementById('map').innerHTML = '<iframe src="https://www.google.com/maps?q=MK+Concept,+235+rue+de+Paris,+59500+Douai&amp;output=embed" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Plan d\'accès à MK Concept, 235 rue de Paris à Douai"></iframe>';
