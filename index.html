@@ -22,8 +22,7 @@
 <meta name="geo.placename" content="Douai">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preload" href="assets/video/salon-degrade.webp" as="image" fetchpriority="high">
-<link rel="preload" href="assets/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/video/balayage-miel-hero.webp" as="image" fetchpriority="high">
 <link rel="preload" href="assets/fonts/DMSans.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
   {
@@ -130,8 +129,6 @@
 }
 </script>
 <style>
-@font-face { font-family: 'Fraunces'; src: url('assets/fonts/Fraunces.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Fraunces'; src: url('assets/fonts/Fraunces-Italic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
 @font-face { font-family: 'DM Sans'; src: url('assets/fonts/DMSans.woff2') format('woff2'); font-weight: 300 600; font-display: swap; }
 
 :root {
@@ -144,7 +141,7 @@
   --soft:   rgba(237,230,216,.66);
   --muted:  rgba(237,230,216,.58);
   --encre:  #120D05;
-  --font-t: 'Fraunces', Georgia, serif;
+  --font-t: 'DM Sans', Helvetica, Arial, sans-serif;
   --font-b: 'DM Sans', Helvetica, Arial, sans-serif;
   --ease: .35s cubic-bezier(.4,0,.2,1);
 }
@@ -164,7 +161,7 @@ ul { list-style: none; }
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   background: var(--or); color: var(--encre);
   font-size: .82rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-  padding: 16px 30px; border-radius: 50px; transition: var(--ease);
+  padding: 16px 30px; border-radius: 4px; transition: var(--ease);
 }
 .btn:hover { background: var(--or-l); }
 .btn-l {
@@ -186,20 +183,19 @@ nav a:hover { color: var(--or-l); }
 @media (min-width: 820px) { nav { display: flex; } }
 
 /* ── HERO ── */
-#hero { min-height: 100svh; display: flex; align-items: center; padding: 120px 0 72px; }
-.hero-grid { display: grid; gap: 48px; align-items: center; }
-@media (min-width: 900px) { .hero-grid { grid-template-columns: 1.15fr .85fr; gap: 72px; } }
-.kicker { font-family: var(--font-b); font-size: .74rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--or); margin-bottom: 28px; }
-.accroche { font-family: var(--font-t); font-weight: 300; font-size: clamp(2.7rem, 6.4vw, 5rem); line-height: 1.04; letter-spacing: -.02em; margin-bottom: 28px; }
-.accroche em { font-style: italic; font-weight: 400; color: var(--or-l); }
-.hero-sub { font-size: 1.05rem; color: var(--soft); max-width: 470px; margin-bottom: 40px; }
+#hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding: 140px 0 72px; overflow: hidden; }
+.hero-vids { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr; gap: 0; background: var(--fond); }
+.hero-vids video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-vids video:not(:first-child) { display: none; }
+@media (min-width: 900px) { .hero-vids { grid-template-columns: repeat(3, 1fr); gap: 4px; } .hero-vids video:not(:first-child) { display: block; } }
+#hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,10,9,.95) 0%, rgba(11,10,9,.6) 45%, rgba(11,10,9,.3) 80%, rgba(11,10,9,.6) 100%); }
+.hero-in { position: relative; z-index: 1; width: 100%; }
+#hero h1 { font-family: var(--font-b); font-weight: 600; font-size: clamp(2.6rem, 6.2vw, 5rem); line-height: 1.02; letter-spacing: -.03em; color: var(--creme); margin-bottom: 22px; }
+.hero-sig { color: var(--or-l); font-size: 1rem; margin-bottom: 8px; }
+.hero-sub { font-size: 1rem; color: var(--soft); max-width: 470px; margin-bottom: 36px; }
 .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; }
-.note { display: flex; align-items: center; gap: 12px; margin-top: 48px; font-size: .85rem; color: var(--soft); }
-.note b { font-family: var(--font-t); font-weight: 600; font-size: 1.5rem; color: var(--creme); }
-.stars { color: var(--or); letter-spacing: 2px; }
-.hero-media { position: relative; max-width: min(400px, 82vw); width: 100%; margin: 0 auto; }
-.hero-media video, .hero-media img { width: 100%; aspect-ratio: 9/14; object-fit: cover; border-radius: 220px 220px 18px 18px; background: var(--fond-2); }
-.hero-media::after { content: ''; position: absolute; inset: -14px; border: 1px solid rgba(198,161,91,.35); border-radius: 234px 234px 26px 26px; pointer-events: none; }
+.hero-avis { margin-top: 32px; font-size: .85rem; color: var(--soft); }
+
 
 /* ── SECTIONS ── */
 section.s { padding: 120px 0; }
@@ -207,14 +203,14 @@ section.s.alt { background: var(--fond-2); }
 .sh { display: grid; gap: 18px; margin-bottom: 64px; }
 @media (min-width: 900px) { .sh { grid-template-columns: 1fr 1fr; align-items: end; } }
 .label { font-size: .72rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--or); margin-bottom: 18px; }
-h2 { font-family: var(--font-t); font-weight: 300; font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.08; letter-spacing: -.015em; }
-h2 em { font-style: italic; color: var(--or-l); }
+h2 { font-family: var(--font-t); font-weight: 600; font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.08; letter-spacing: -.025em; }
+h2 em { font-style: normal; color: inherit; }
 .sh p { color: var(--soft); max-width: 440px; }
 
 /* ── PRESTATIONS ── */
 .presta { border-top: 1px solid var(--ligne); }
 .presta li { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 28px 0; border-bottom: 1px solid var(--ligne); }
-@media (min-width: 760px) { .presta li { grid-template-columns: 70px 1fr 1.4fr; gap: 24px; align-items: baseline; } }
+@media (min-width: 760px) { .presta li { grid-template-columns: 1fr 1.4fr; gap: 24px; align-items: baseline; } }
 .presta .n { font-size: .75rem; color: var(--or); letter-spacing: .1em; }
 .presta h3 { font-family: var(--font-t); font-weight: 400; font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
 .presta p { color: var(--soft); font-size: .95rem; }
@@ -337,20 +333,20 @@ footer { border-top: 1px solid var(--ligne); padding: 48px 0 32px; color: var(--
 <main>
 
 <section id="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1 class="kicker">Coiffeur, barbier et head spa à Douai</h1>
-      <p class="accroche">On vous écoute,<br><em>avant de couper.</em></p>
-      <p class="hero-sub">Femmes, hommes, barbe et head spa en cabine, au 235 rue de Paris. Karine et son équipe vous accueillent du lundi au samedi.</p>
-      <div class="hero-ctas">
-        <a class="btn" href="https://www.planity.com/mk-concept-59500-douai" target="_blank" rel="noopener">Prendre rendez-vous<span class="sr-only"> sur Planity (nouvel onglet)</span></a>
-        <a class="btn-l" href="tel:+33327080781">03 27 08 07 81</a>
-      </div>
-      <div class="note"><b>4,9</b><span><span class="stars" aria-hidden="true">★★★★★</span><br>410 avis sur Planity</span></div>
+  <div class="hero-vids" aria-hidden="true">
+    <video data-hsrc="assets/video/balayage-miel.mp4" poster="assets/video/balayage-miel-hero.webp" muted loop playsinline preload="none"></video>
+    <video data-hsrc="assets/video/soin-nutritif.mp4" poster="assets/video/soin-nutritif-hero.webp" muted loop playsinline preload="none"></video>
+    <video data-hsrc="assets/video/barbe-tondeuse.mp4" poster="assets/video/barbe-tondeuse-hero.webp" muted loop playsinline preload="none"></video>
+  </div>
+  <div class="wrap hero-in">
+    <h1>La coiffure<br>&amp; la barbe à Douai</h1>
+    <p class="hero-sig">MK Concept, par Karine Mouret · 235 rue de Paris</p>
+    <p class="hero-sub">Femmes, hommes, barbe et head spa en cabine. Du lundi au samedi.</p>
+    <div class="hero-ctas">
+      <a class="btn" href="https://www.planity.com/mk-concept-59500-douai" target="_blank" rel="noopener">Réserver sur Planity<span class="sr-only"> (nouvel onglet)</span></a>
+      <a class="btn-l" href="tel:+33327080781">03 27 08 07 81</a>
     </div>
-    <div class="hero-media">
-      <video data-src="assets/video/salon-degrade.mp4" data-hero poster="assets/video/salon-degrade.webp" muted loop playsinline preload="none" width="560" height="996" aria-label="Une coiffeuse termine un dégradé homme au salon"></video>
-    </div>
+    <p class="hero-avis">4,9/5 sur 410 avis Planity</p>
   </div>
 </section>
 
@@ -361,12 +357,12 @@ footer { border-top: 1px solid var(--ligne); padding: 48px 0 32px; color: var(--
       <p>Un seul salon pour toute la famille : l'espace femmes à l'entrée, le barbier au fond.</p>
     </div>
     <ul class="presta rv">
-      <li><span class="n">01</span><h3>Coiffure femme</h3><p>Coupe, brushing, permanente. On écoute, puis on adapte la coupe à vos cheveux.</p></li>
-      <li><span class="n">02</span><h3>Couleur</h3><p>Coloration, balayage, ombré, mèches, végétal à l'argile. Le résultat se discute avant.</p></li>
-      <li><span class="n">03</span><h3>Coiffure homme</h3><p>Coupe classique, dégradé, contours. Tarif étudiant et enfant.</p></li>
-      <li><span class="n">04</span><h3>Barbier</h3><p>Taille de barbe, contours, serviette chaude et rasage à l'ancienne.</p></li>
-      <li><span class="n">05</span><h3>Head spa</h3><p>En cabine : massage du cuir chevelu inspiré du shiatsu, soin et coiffage. Une heure pour souffler.</p></li>
-      <li><span class="n">06</span><h3>Mariée</h3><p>Essai, chignon et maquillage, au salon ou à domicile.</p></li>
+      <li><h3>Coiffure femme</h3><p>Coupe, brushing, permanente. On écoute, puis on adapte la coupe à vos cheveux.</p></li>
+      <li><h3>Couleur</h3><p>Coloration, balayage, ombré, mèches, végétal à l'argile. Le résultat se discute avant.</p></li>
+      <li><h3>Coiffure homme</h3><p>Coupe classique, dégradé, contours. Tarif étudiant et enfant.</p></li>
+      <li><h3>Barbier</h3><p>Taille de barbe, contours, serviette chaude et rasage à l'ancienne.</p></li>
+      <li><h3>Head spa</h3><p>En cabine : massage du cuir chevelu inspiré du shiatsu, soin et coiffage. Une heure pour souffler.</p></li>
+      <li><h3>Mariée</h3><p>Essai, chignon et maquillage, au salon ou à domicile.</p></li>
     </ul>
     <div class="lieu rv">
       <figure><img src="assets/img/salon-devanture.webp" srcset="assets/img/salon-devanture-720.webp 720w, assets/img/salon-devanture.webp 1400w" sizes="(min-width: 900px) 33vw, 100vw" width="1400" height="1050" alt="Devanture du salon MK Concept, La coiffure et la barbe par Karine Mouret, au 235 rue de Paris à Douai" loading="lazy" decoding="async"><figcaption>235 rue de Paris</figcaption></figure>
@@ -553,12 +549,15 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
   document.querySelectorAll('video[data-src]').forEach(v => { v.src = v.dataset.src; v.controls = true; });
 }
-const hv = document.querySelector('video[data-hero]');
-if (!calme) addEventListener('load', () => setTimeout(() => { hv.src = hv.dataset.src; hv.play().catch(() => {}); }, 300));
 
 document.getElementById('map-btn').addEventListener('click', () => {
   document.getElementById('map').innerHTML = '<iframe src="https://www.google.com/maps?q=MK+Concept,+235+rue+de+Paris,+59500+Douai&amp;output=embed" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Plan d\'accès à MK Concept, 235 rue de Paris à Douai"></iframe>';
 });
+
+// Vidéos du haut de page : chargées après la page, celles qui sont visibles seulement
+if (!calme) addEventListener('load', () => setTimeout(() => {
+  document.querySelectorAll('video[data-hsrc]').forEach(v => { if (v.offsetParent !== null) { v.src = v.dataset.hsrc; v.play().catch(() => {}); } });
+}, 200));
 
 const j = new Date().getDay();
 document.querySelectorAll(`#horaires [data-j="${j}"]`).forEach(el => el.classList.add('auj'));
