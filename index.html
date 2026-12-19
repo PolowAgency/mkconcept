@@ -191,12 +191,8 @@ nav a:hover { color: var(--or-l); }
 .hero-vids video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hero-vids video:not(:first-child) { display: none; }
 @media (min-width: 900px) {
-  .hero-vids { display: block; overflow: hidden; }
-  .hero-vids video { position: absolute; top: 0; height: 100%; width: calc(33.34% + 180px); }
+  .hero-vids { grid-template-columns: repeat(3, 1fr); }
   .hero-vids video:not(:first-child) { display: block; }
-  .hero-vids video:nth-child(1) { left: 0; width: calc(33.34% + 90px); -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); z-index: 1; }
-  .hero-vids video:nth-child(2) { left: calc(33.33% - 90px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%, #000 65%, transparent); mask-image: linear-gradient(90deg, transparent, #000 35%, #000 65%, transparent); z-index: 2; }
-  .hero-vids video:nth-child(3) { right: 0; width: calc(33.34% + 90px); -webkit-mask-image: linear-gradient(270deg, #000 70%, transparent); mask-image: linear-gradient(270deg, #000 70%, transparent); z-index: 1; }
 }
 #hero::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(11,10,9,.72) 0%, rgba(11,10,9,.55) 55%, rgba(11,10,9,.8) 100%), linear-gradient(0deg, rgba(11,10,9,.9) 0%, transparent 30%); }
 .hero-in { position: relative; z-index: 1; width: 100%; max-width: 1320px; }
