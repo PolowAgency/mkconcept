@@ -26,7 +26,7 @@ Même construction que le site du Carré d'Hair (refonte POLOW), en version épu
 
 ## À compléter avant mise en ligne
 - **Équipe** : Christophe a quitté le salon le 16/12/2026, il n'apparaît plus nulle part. Pas de section équipe pour l'instant.
-- **Prix du barbier** : taille de barbe et rasage affichent « sur Planity » (Planity ne montre pas leur prix publiquement).
+- **Prix du barbier** : donnés par le salon le 19/12/2026 (barbe 11 €, taille et tracé 16 €, rasage à l'ancienne 25 €).
 - **Capital social** : à ajouter dans les mentions légales.
 - **Domaine** : `mkconcept-douai.fr` est un nom provisoire (canonical, OG, JSON-LD, sitemap).
 
