@@ -175,15 +175,37 @@ ul { list-style: none; }
 .btn-l:hover { color: var(--or-l); border-color: var(--or); }
 
 /* ── HEADER ── */
-header { position: fixed; inset: 0 0 auto; z-index: 100; transition: var(--ease); }
-header.up { background: rgba(11,10,9,.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--ligne); }
-.hd { max-width: 1120px; margin: 0 auto; padding: 16px 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.logo img { height: 44px; width: auto; }
-nav { display: none; gap: 34px; }
-nav a { font-size: .78rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); transition: color .2s; }
-nav a:hover { color: var(--or-l); }
-.hd .btn { padding: 11px 22px; font-size: .74rem; }
-@media (min-width: 820px) { nav { display: flex; } }
+header { position: fixed; inset: 0 0 auto; z-index: 100; transition: background .5s ease, box-shadow .5s ease; }
+header::before { content: ''; position: absolute; inset: 0 0 -40px; background: linear-gradient(180deg, rgba(11,10,9,.85), rgba(11,10,9,.4) 60%, transparent); pointer-events: none; transition: opacity .5s ease; z-index: -1; }
+header.up { background: rgba(11,10,9,.86); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 1px 0 rgba(198,161,91,.18); }
+header.up::before { opacity: 0; }
+.hd { max-width: 1240px; margin: 0 auto; padding: 18px 28px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; transition: padding .5s ease; }
+header.up .hd { padding-top: 10px; padding-bottom: 10px; }
+.logo { justify-self: start; }
+.logo img { height: 48px; width: auto; transition: height .5s ease; }
+header.up .logo img { height: 38px; }
+nav { display: none; align-items: center; gap: 6px; }
+nav a { position: relative; font-size: .76rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--creme); padding: 10px 16px; transition: color .3s ease; text-shadow: 0 1px 12px rgba(0,0,0,.6); }
+nav a::after { content: ''; position: absolute; left: 16px; right: 16px; bottom: 4px; height: 1px; background: var(--or); transform: scaleX(0); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+nav a:hover, nav a.actif { color: var(--or-l); }
+nav a:hover::after, nav a.actif::after { transform: scaleX(1); }
+nav a + a::before { content: ''; position: absolute; left: -3px; top: 50%; width: 3px; height: 3px; margin-top: -1.5px; border-radius: 50%; background: rgba(198,161,91,.55); }
+.hd-d { justify-self: end; display: flex; align-items: center; gap: 12px; }
+.hd .btn { padding: 12px 24px; font-size: .74rem; }
+.burger { display: inline-flex; flex-direction: column; justify-content: center; gap: 6px; width: 46px; height: 46px; padding: 0 12px; border-radius: 50%; border: 1px solid rgba(198,161,91,.4); background: rgba(11,10,9,.4); cursor: pointer; }
+.burger span { display: block; height: 1px; background: var(--creme); transition: transform .4s ease, opacity .3s ease; }
+.menu-ouvert .burger span:nth-child(1) { transform: translateY(3.5px) rotate(45deg); }
+.menu-ouvert .burger span:nth-child(2) { transform: translateY(-3.5px) rotate(-45deg); }
+@media (min-width: 900px) { nav { display: flex; } .burger { display: none; } }
+@media (max-width: 899px) { .hd { grid-template-columns: 1fr auto; } .hd-d .btn { padding: 11px 18px; } }
+.menu-m { position: fixed; inset: 0; z-index: 99; background: #0b0a09; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility .4s; }
+.menu-ouvert .menu-m { opacity: 1; visibility: visible; }
+.menu-m a { font-family: var(--font-t); font-weight: 300; font-size: 2.2rem; color: var(--creme); padding: 10px; opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease, color .3s; }
+.menu-m a:hover { color: var(--or-l); }
+.menu-ouvert .menu-m a { opacity: 1; transform: none; }
+.menu-ouvert .menu-m a:nth-child(2) { transition-delay: .05s; } .menu-ouvert .menu-m a:nth-child(3) { transition-delay: .1s; } .menu-ouvert .menu-m a:nth-child(4) { transition-delay: .15s; } .menu-ouvert .menu-m a:nth-child(5) { transition-delay: .2s; }
+.menu-m p { margin-top: 28px; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--or); }
+body.menu-ouvert { overflow: hidden; }
 
 /* ── HERO ── */
 #hero { position: relative; min-height: 100svh; display: flex; align-items: center; text-align: center; padding: 140px 0 72px; overflow: hidden; }
@@ -335,11 +357,23 @@ footer { border-top: 1px solid var(--ligne); padding: 48px 0 32px; color: var(--
       <a href="#prestations">Prestations</a>
       <a href="#realisations">Réalisations</a>
       <a href="#tarifs">Tarifs</a>
+      <a href="#questions">Questions</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn" href="https://www.planity.com/mk-concept-59500-douai" target="_blank" rel="noopener">Réserver<span class="sr-only"> sur Planity (nouvel onglet)</span></a>
+    <div class="hd-d">
+      <a class="btn" href="https://www.planity.com/mk-concept-59500-douai" target="_blank" rel="noopener">Réserver<span class="sr-only"> sur Planity (nouvel onglet)</span></a>
+      <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-m"><span></span><span></span></button>
+    </div>
   </div>
 </header>
+<div class="menu-m" id="menu-m">
+  <a href="#prestations">Prestations</a>
+  <a href="#realisations">Réalisations</a>
+  <a href="#tarifs">Tarifs</a>
+  <a href="#questions">Questions</a>
+  <a href="#contact">Contact</a>
+  <p>235 rue de Paris, Douai</p>
+</div>
 
 <main>
 
@@ -544,6 +578,20 @@ if ('IntersectionObserver' in window) {
 const tuiles = [...document.querySelectorAll('#tuiles .t')];
 const cascade = () => { let n = 0; tuiles.forEach(t => { if (!t.hidden) t.style.setProperty('--i', n++ % 4); }); };
 cascade();
+
+// Menu : rubrique active et menu mobile
+const liens = [...document.querySelectorAll('nav a')];
+if ('IntersectionObserver' in window) {
+  const sobs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) liens.forEach(a => a.classList.toggle('actif', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section[id]').forEach(sec => sobs.observe(sec));
+}
+const burger = document.querySelector('.burger');
+const basculer = o => { document.body.classList.toggle('menu-ouvert', o); burger.setAttribute('aria-expanded', o); burger.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu'); };
+burger.addEventListener('click', () => basculer(!document.body.classList.contains('menu-ouvert')));
+document.querySelectorAll('.menu-m a').forEach(a => a.addEventListener('click', () => basculer(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') basculer(false); });
 
 document.getElementById('map-btn').addEventListener('click', () => {
   document.getElementById('map').innerHTML = '<iframe src="https://www.google.com/maps?q=MK+Concept,+235+rue+de+Paris,+59500+Douai&amp;output=embed" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Plan d\'accès à MK Concept, 235 rue de Paris à Douai"></iframe>';
