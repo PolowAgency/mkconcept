@@ -72,7 +72,8 @@
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Rasage à l'ancienne" }, "price": "25", "priceCurrency": "EUR" },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Head spa Kami en cabine, 1 h" }, "price": "70", "priceCurrency": "EUR" },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Head spa Kami Kao avec soin visage, 1 h 30" }, "price": "99", "priceCurrency": "EUR" },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Chignon de mariée" }, "price": "130", "priceCurrency": "EUR" }
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Chignon de mariée" }, "price": "130", "priceCurrency": "EUR" },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pose de vernis semi-permanent" }, "price": "23", "priceCurrency": "EUR" }
       ]
     },
     "potentialAction": {
@@ -251,6 +252,15 @@ h2 em { font-style: italic; color: var(--or-l); }
 .lieu figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 18px 16px; background: linear-gradient(to top, rgba(11,10,9,.8), transparent); font-size: .8rem; letter-spacing: .04em; }
 
 /* ── RÉALISATIONS ── */
+.equipe { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; }
+.eq { width: min(100%, 310px); text-align: center; }
+.eq-img { overflow: hidden; border-radius: 14px; aspect-ratio: 4/5; background: var(--fond); }
+.eq img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.eq:hover img { transform: scale(1.04); }
+.eq figcaption { margin-top: 20px; display: grid; gap: 6px; }
+.eq strong { font-family: var(--font-t); font-weight: 300; font-size: 1.6rem; color: var(--creme); }
+.eq span { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--or); }
+@media (min-width: 900px) { .eq:nth-child(2) { transition-delay: .12s; } .eq:nth-child(3) { transition-delay: .24s; } }
 .tuiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .t { position: relative; overflow: hidden; border-radius: 14px; aspect-ratio: 9/16; background: var(--fond-2); width: calc(50% - 6px); }
 @media (min-width: 900px) { .tuiles { gap: 16px; } .t { width: calc(25% - 12px); } }
@@ -431,6 +441,20 @@ footer { border-top: 1px solid var(--ligne); padding: 48px 0 32px; color: var(--
   </div>
 </section>
 
+<section class="s alt" id="equipe">
+  <div class="wrap">
+    <div class="sh rv">
+      <div><p class="label">L'équipe</p><h2>Celles qui vous <em>coiffent.</em></h2></div>
+      <p>Karine dirige le salon avec Perrine. Manon les a rejointes en décembre, et pose aussi le vernis semi-permanent.</p>
+    </div>
+    <div class="equipe">
+      <figure class="eq rv"><div class="eq-img"><img src="assets/img/equipe-karine.webp" srcset="assets/img/equipe-karine-480.webp 480w, assets/img/equipe-karine.webp 800w" sizes="(min-width: 900px) 30vw, 80vw" width="800" height="1000" alt="Portrait de Karine Mouret, gérante de MK Concept" loading="lazy" decoding="async"></div><figcaption><strong>Karine Mouret</strong><span>Gérante et coiffeuse</span></figcaption></figure>
+      <figure class="eq rv"><div class="eq-img"><img src="assets/img/equipe-perrine.webp" srcset="assets/img/equipe-perrine-480.webp 480w, assets/img/equipe-perrine.webp 800w" sizes="(min-width: 900px) 30vw, 80vw" width="800" height="1000" alt="Perrine, coiffeuse, pendant une prestation au salon" loading="lazy" decoding="async"></div><figcaption><strong>Perrine</strong><span>Coiffeuse</span></figcaption></figure>
+      <figure class="eq rv"><div class="eq-img"><img src="assets/img/equipe-manon.webp" srcset="assets/img/equipe-manon-480.webp 480w, assets/img/equipe-manon.webp 800w" sizes="(min-width: 900px) 30vw, 80vw" width="800" height="1000" alt="Portrait de Manon, nouvelle recrue du salon" loading="lazy" decoding="async"></div><figcaption><strong>Manon</strong><span>Coiffeuse et ongles</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="s" id="tarifs">
   <div class="wrap">
     <div class="sh rv">
@@ -462,11 +486,12 @@ footer { border-top: 1px solid var(--ligne); padding: 48px 0 32px; color: var(--
         <div class="row"><span>Rasage à l'ancienne</span><i></i><b>25 €</b></div>
       </div>
       <div>
-        <h3><small>Détente et mariage</small>Head spa et mariée</h3>
+        <h3><small>Détente et beauté</small>Head spa, mariée, ongles</h3>
         <div class="row"><span>Head spa Kami, en cabine · 1 h</span><i></i><b>70 €</b></div>
         <div class="row"><span>Head spa Kami Kao, avec soin visage · 1 h 30</span><i></i><b>99 €</b></div>
         <div class="row"><span>Essai coiffure mariée</span><i></i><b>60 €</b></div>
         <div class="row"><span>Chignon de mariée</span><i></i><b>130 €</b></div>
+        <div class="row"><span>Pose de vernis semi-permanent</span><i></i><b>23 €</b></div>
       </div>
     </div>
     <p class="t-src rv">Tarifs relevés sur Planity. Une question ? <a href="tel:+33628506098" style="color:var(--or-l)">06 28 50 60 98</a></p>
